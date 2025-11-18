@@ -1,6 +1,9 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { handleUploadImage } from './api_handlers/processImage';
+import {
+  handleDownloadImageZip,
+  handleUploadImage,
+} from './api_handlers/processImage';
 import { formatProcessTime } from './utils/formatProcessTime';
 
 export default function ImageProcessorUI({
@@ -116,12 +119,7 @@ export default function ImageProcessorUI({
 
   async function handleDownloadZip(downloadUrl, folderName) {
     try {
-      const resp = await fetch(downloadUrl);
-      if (!resp.ok) {
-        const err = await resp.json().catch(() => ({}));
-        throw new Error(err.error || `Download failed (${resp.status})`);
-      }
-      const blob = await resp.blob();
+      const blob = await handleDownloadImageZip(folderName); // blob is already a Blob
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -410,7 +408,7 @@ export default function ImageProcessorUI({
                             Processing…
                           </>
                         ) : (
-                          'Process Image'
+                          'Upload Image'
                         )}
                       </button>
 

@@ -11,7 +11,7 @@ export const handleUploadImage = async (body) => {
     });
 
     const response = await axios.post(
-      'http://localhost:4000/api/image/upload',
+      'https://image-processor-backend-ykpv.onrender.com/api/image/upload',
       formData,
       {
         headers: {
@@ -23,5 +23,21 @@ export const handleUploadImage = async (body) => {
     return response.data;
   } catch (error) {
     console.log(error);
+  }
+};
+
+export const handleDownloadImageZip = async (folder) => {
+  try {
+    const url = `https://image-processor-backend-ykpv.onrender.com/api/image/download?folder=${encodeURIComponent(
+      folder
+    )}`;
+    const response = await axios.get(url, {
+      responseType: 'blob', // <--- important
+    });
+    // response.data is a Blob when responseType is 'blob'
+    return response.data;
+  } catch (error) {
+    console.error('download error', error);
+    throw error;
   }
 };
